@@ -1,0 +1,51 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+**/build/
+*.log
+
+# Local machine & SDK configuration
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Built binaries & packages
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Signing keys, secrets & local backups (never commit)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+google-services.json
+key.properties
+*-backup.json
+*.db
+*.db-wal
+*.db-shm
+
+# Keep Gradle wrapper JAR and Room exported schemas
+!gradle/wrapper/gradle-wrapper.jar
+!app/schemas/**
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

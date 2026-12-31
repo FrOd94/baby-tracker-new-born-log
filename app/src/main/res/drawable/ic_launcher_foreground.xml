@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle warm halo behind bottle -->
+    <path
+        android:fillColor="#FAF8F3"
+        android:fillAlpha="0.16"
+        android:pathData="M54,20 a34,34 0 1,0 0,68 a34,34 0 1,0 0,-68 z" />
+    <!-- Nipple tip -->
+    <path
+        android:fillColor="#F5C3A8"
+        android:pathData="M54,24 c4.5,0 6.5,4.2 6.5,9.5 L47.5,33.5 c0,-5.3 2,-9.5 6.5,-9.5 z" />
+    <!-- Collar ring -->
+    <path
+        android:fillColor="#FAF8F3"
+        android:pathData="M43,33 h22 a3,3 0 0,1 3,3 v4 a3,3 0 0,1 -3,3 h-22 a3,3 0 0,1 -3,-3 v-4 a3,3 0 0,1 3,-3 z" />
+    <!-- Bottle body -->
+    <path
+        android:fillColor="#FAF8F3"
+        android:pathData="M44,43 h20 c4,0 6,3 6,7 v22 a10,10 0 0,1 -10,10 h-12 a10,10 0 0,1 -10,-10 v-22 c0,-4 2,-7 6,-7 z" />
+    <!-- Warm cream milk fill with gentle wave -->
+    <path
+        android:fillColor="#CFE7E1"
+        android:pathData="M38,59 Q46,55 54,59 T70,59 V72 a10,10 0 0,1 -10,10 h-12 a10,10 0 0,1 -10,-10 Z" />
+    <!-- Measurement ticks -->
+    <path
+        android:strokeColor="#3E7B73"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M44,51 h6 M44,58 h4 M44,65 h6 M44,72 h4" />
+    <!-- Small crescent moon sparkle accent -->
+    <path
+        android:fillColor="#F5D3A6"
+        android:pathData="M74,30 a6,6 0 1,0 5,9.5 a5,5 0 1,1 -5,-9.5 z" />
+</vector>
