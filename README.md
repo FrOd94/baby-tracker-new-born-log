@@ -18,6 +18,19 @@ A calm, modern, **100% offline** Android baby tracker designed for effortless on
 
 ---
 
+## Download & Install APK (GitHub Releases)
+
+1. Open the [**Releases**](https://github.com/FrOd94/baby-tracker-new-born-log/releases/latest) page on GitHub.
+2. Under **Assets**, download **`baby-tracker-v2.0.0.apk`** (Android 8.0+ / API 26+).
+3. *(Optional)* Verify download integrity:
+   - **Windows (PowerShell):** `Get-FileHash .\baby-tracker-v2.0.0.apk -Algorithm SHA256`
+   - **macOS / Linux:** `sha256sum baby-tracker-v2.0.0.apk`
+   - Compare with the SHA-256 checksum listed in the GitHub Release notes.
+4. Tap the downloaded `.apk` on your phone to install (allow **Install unknown apps** if prompted).
+   - *Upgrading from a debug build?* Back up first (**Settings → Backup & restore**), uninstall the debug app once, install the signed release APK, and restore.
+
+---
+
 ## Features
 
 ### One-Handed Log Screen
