@@ -528,6 +528,16 @@ class BabyTrackerViewModel @Inject constructor(
         }
     }
 
+    fun buildPediatricianSummary(days: Int): String =
+        com.example.babytracker.domain.PediatricianSummaryExporter.buildTextSummary(
+            days = days,
+            today = LocalDate.now(),
+            babyProfile = _uiState.value.babyProfile,
+            feeds = feeds.value,
+            diapers = diapers.value,
+            sleepSessions = sleepSessions.value,
+        )
+
     private data class CombinedData(
         val feeds: List<FeedEntry>,
         val diapers: List<DiaperEntry>,

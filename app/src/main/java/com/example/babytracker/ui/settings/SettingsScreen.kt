@@ -64,6 +64,7 @@ fun SettingsScreen(
     onDisconnectFolder: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
+    onBuildShareSummary: (Int) -> String = { "" },
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -294,6 +295,46 @@ fun SettingsScreen(
             }
         }
 
+        // ---- Share Summary (Pediatrician / Partner) ----
+        SettingsSectionCard(title = "Share summary") {
+            Text(
+                text = "Share a clean plain-text overview of feeds, milk totals, nursing, sleep, and diapers via Android's share sheet — 100% offline.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        val text = onBuildShareSummary(7)
+                        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(android.content.Intent.EXTRA_SUBJECT, "7-Day Baby Summary")
+                            putExtra(android.content.Intent.EXTRA_TEXT, text)
+                        }
+                        runCatching { context.startActivity(android.content.Intent.createChooser(intent, "Share 7-day summary")) }
+                    },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Share 7 days") }
+                OutlinedButton(
+                    onClick = {
+                        val text = onBuildShareSummary(30)
+                        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(android.content.Intent.EXTRA_SUBJECT, "30-Day Baby Summary")
+                            putExtra(android.content.Intent.EXTRA_TEXT, text)
+                        }
+                        runCatching { context.startActivity(android.content.Intent.createChooser(intent, "Share 30-day summary")) }
+                    },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Share 30 days") }
+            }
+        }
+
         // ---- Privacy & Compatibility Footer ----
         Column(
             modifier = Modifier
@@ -313,6 +354,17 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = colorScheme.onSurfaceVariant,
             )
+            TextButton(
+                onClick = {
+                    val intent = android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://github.com/FrOd94/baby-tracker-new-born-log/releases/latest"),
+                    )
+                    runCatching { context.startActivity(intent) }
+                },
+            ) {
+                Text("Check releases on GitHub (opens browser)")
+            }
         }
 
         Spacer(Modifier.height(12.dp))

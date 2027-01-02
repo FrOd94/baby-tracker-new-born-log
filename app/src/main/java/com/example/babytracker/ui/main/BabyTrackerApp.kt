@@ -239,6 +239,7 @@ fun BabyTrackerApp(viewModel: BabyTrackerViewModel = hiltViewModel()) {
                         onImportJson = {
                             importJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
                         },
+                        onBuildShareSummary = viewModel::buildPediatricianSummary,
                     )
                 } else {
                     when (uiState.selectedTab) {
